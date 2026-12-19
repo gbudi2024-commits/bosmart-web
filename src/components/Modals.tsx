@@ -1341,36 +1341,50 @@ export const RapatModal: React.FC<RapatModalProps> = ({
     setAiError(null);
     setAiLoadingMode(mode);
     try {
-      const response = await fetch('/api/rapat/autofill', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          agenda: cleanTopic,
-          mode,
-          namaSekolah: identitas.namaSekolah,
-          tempat: tempat || identitas.namaSekolah,
-          tanggal,
-          waktu: waktu || '13.00 s/d Selesai',
-          jumlahPeserta: ptkList.length,
-          existingAgenda: mode === 'hasil' ? rincianAgenda : '',
-        }),
+      const requestBody = JSON.stringify({
+        agenda: cleanTopic,
+        mode,
+        namaSekolah: identitas.namaSekolah,
+        tempat: tempat || identitas.namaSekolah,
+        tanggal,
+        waktu: waktu || '13.00 s/d Selesai',
+        jumlahPeserta: ptkList.length,
+        existingAgenda: mode === 'hasil' ? rincianAgenda : '',
       });
 
-      const contentType = response.headers.get('content-type') || '';
-      const rawText = await response.text();
+      const endpoints = ['/api/rapat/autofill', '/.netlify/functions/rapat-autofill'];
+      let response: Response | null = null;
       let payload: { rincianAgenda?: string; hasilRapat?: string; error?: string } = {};
       let parsedJson = false;
-      if (rawText && (contentType.includes('application/json') || rawText.trim().startsWith('{'))) {
-        try {
-          payload = JSON.parse(rawText) as typeof payload;
-          parsedJson = true;
-        } catch {
-          parsedJson = false;
+
+      for (const endpoint of endpoints) {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody,
+        });
+        const contentType = res.headers.get('content-type') || '';
+        const rawText = await res.text();
+        let nextPayload: { rincianAgenda?: string; hasilRapat?: string; error?: string } = {};
+        let isJson = false;
+        if (rawText && (contentType.includes('application/json') || rawText.trim().startsWith('{'))) {
+          try {
+            nextPayload = JSON.parse(rawText) as typeof nextPayload;
+            isJson = true;
+          } catch {
+            isJson = false;
+          }
+        }
+        response = res;
+        payload = nextPayload;
+        parsedJson = isJson;
+        if (isJson || (res.status !== 404 && res.status !== 405)) {
+          break;
         }
       }
 
-      if (!response.ok) {
-        if (response.status === 404 || !parsedJson) {
+      if (!response || !response.ok) {
+        if (!response || response.status === 404 || !parsedJson) {
           throw new Error(
             'Fitur isi otomatis AI memerlukan server aplikasi aktif (misalnya versi web ber-server atau Netlify dengan Functions). Anda tetap dapat mengisi poin agenda dan hasil rapat secara manual.'
           );

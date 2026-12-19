@@ -54,6 +54,7 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          navigateFallbackDenylist: [/^\/api\//, /^\/\.netlify\/functions\//],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: [
             '*-backup.html',
@@ -177,6 +178,10 @@ export default defineConfig(() => {
               '/Code-BOSMART-Sekolah.gs': {
                 file: 'public/Code-BOSMART-Sekolah.gs',
                 downloadName: 'Code-BOSMART-Sekolah.gs',
+              },
+              '/Code-BOSMART-Sekolah-Lengkap.gs': {
+                file: 'public/Code-BOSMART-Sekolah-Lengkap.gs',
+                downloadName: 'Code-BOSMART-Lengkap.gs',
               },
               '/Code-BOSMART-Master.gs': {
                 file: 'public/Code-BOSMART-Master.gs',

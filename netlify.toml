@@ -10,6 +10,7 @@
   from = "/api/rapat/autofill"
   to = "/.netlify/functions/rapat-autofill"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/*"

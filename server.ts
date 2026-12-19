@@ -263,6 +263,10 @@ async function startServer() {
         file: 'Code-BOSMART-Sekolah.gs',
         downloadName: 'Code-BOSMART-Sekolah.gs',
       },
+      '/Code-BOSMART-Sekolah-Lengkap.gs': {
+        file: 'Code-BOSMART-Sekolah-Lengkap.gs',
+        downloadName: 'Code-BOSMART-Lengkap.gs',
+      },
       '/Code-BOSMART-Master.gs': {
         file: 'Code-BOSMART-Master.gs',
         downloadName: 'Code-BOSMART-Master.gs',
