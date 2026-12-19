@@ -1471,7 +1471,7 @@ export const RapatModal: React.FC<RapatModalProps> = ({
                 ) : (
                   <Sparkles className="w-3 h-3" />
                 )}
-                <span>{aiLoadingMode === 'both' ? 'Menyusun...' : 'Isi Otomatis AI'}</span>
+                <span>{aiLoadingMode === 'both' ? 'Menyusun...' : 'Isi Otomatis'}</span>
               </button>
             </div>
             <input
@@ -1492,52 +1492,22 @@ export const RapatModal: React.FC<RapatModalProps> = ({
             )}
           </div>
           <div>
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <label className="block font-semibold text-slate-600">Rincian Agenda (per baris)</label>
-              <button
-                type="button"
-                disabled={aiLoadingMode !== null}
-                onClick={() => handleAutoFillAi('agenda')}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 disabled:opacity-50 cursor-pointer"
-              >
-                {aiLoadingMode === 'agenda' ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                ) : (
-                  <Sparkles className="w-3 h-3" />
-                )}
-                <span>{aiLoadingMode === 'agenda' ? 'Menyusun...' : 'Buat Ulang'}</span>
-              </button>
-            </div>
+            <label className="block font-semibold text-slate-600 mb-1">Rincian Agenda (per baris)</label>
             <textarea
               rows={4}
               value={rincianAgenda}
               onChange={(e) => setRincianAgenda(e.target.value)}
-              placeholder="Tuliskan poin-poin agenda rapat atau klik Isi Otomatis AI..."
+              placeholder="Tuliskan poin-poin agenda rapat atau klik Isi Otomatis..."
               className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500"
             />
           </div>
           <div>
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <label className="block font-semibold text-slate-600">Hasil / Keputusan Rapat</label>
-              <button
-                type="button"
-                disabled={aiLoadingMode !== null}
-                onClick={() => handleAutoFillAi('hasil')}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 disabled:opacity-50 cursor-pointer"
-              >
-                {aiLoadingMode === 'hasil' ? (
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                ) : (
-                  <Sparkles className="w-3 h-3" />
-                )}
-                <span>{aiLoadingMode === 'hasil' ? 'Menyusun...' : 'Buat Ulang'}</span>
-              </button>
-            </div>
+            <label className="block font-semibold text-slate-600 mb-1">Hasil / Keputusan Rapat</label>
             <textarea
               rows={4}
               value={hasilRapat}
               onChange={(e) => setHasilRapat(e.target.value)}
-              placeholder="Tuliskan kesimpulan rapat atau klik Isi Otomatis AI..."
+              placeholder="Tuliskan kesimpulan rapat atau klik Isi Otomatis..."
               className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500"
             />
           </div>
